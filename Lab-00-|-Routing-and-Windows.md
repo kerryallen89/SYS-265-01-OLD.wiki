@@ -6,7 +6,7 @@
 
 ![{14007613-9DF2-40BE-8FF6-E18D07583BC0}](https://github.com/user-attachments/assets/de4bf517-1934-4c70-8f64-ddd0f4b9e34a)
 
-Note: for changes to take effect, restart VM
+Note: for changes to take effect, restart VM even before initial boot
 
 **Initial Config**
 
