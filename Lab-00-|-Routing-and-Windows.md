@@ -40,3 +40,32 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 * under __Member Of__, add user to group shown below:
 
+![{1E8D81E3-E5B5-4661-BF7E-675500EC81F4}](https://github.com/user-attachments/assets/7d990f75-8c4c-4871-b191-5063503b24d1)
+
+* Note: to change computer name follow these steps...
+
+1. Open File Explorer and right click on "This PC"
+2. Click "Properties" and then click on "Change Settings"
+3. Click "Change" next to "To rename this computer..."
+4. Then type: WKS01-kerry (different for everyone)
+5. Check "firstname" to your real first name
+
+### **Connecting to the network**
+
+**How to input network information**
+
+1. Go to Control Panel
+2. Click on "Network & Internet"
+3. Click on 'Network and Sharing Center"
+4. Click on "Ethernet0" next to Connections
+5. Click on Properties
+6. Click on "Internet Protocol Version 4 (TCP/IPv4)
+
+Settings should look like this:
+
+![{18EEB285-7DC2-4B88-B3BC-CFA46CF64F8C}](https://github.com/user-attachments/assets/70d44af6-c5c9-4a16-bad3-a3d372c30f0a)
+
+
+
+
+
