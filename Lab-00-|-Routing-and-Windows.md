@@ -25,3 +25,18 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 **Virtual Network Config**
 
 ![{B7562658-5EE5-4CED-9AD4-8F602866BFAA}](https://github.com/user-attachments/assets/27e24ccb-40fa-49d5-9ecd-f9400081a36b)
+
+**Open Account System Settings**
+
+* Press the Windows Key, then type in __lusrmgr.msc__
+
+* Open the __users__ folder and add a new local user (-loc at the end)
+
+![{DA2B8C65-5716-4408-B04D-F027079A451A}](https://github.com/user-attachments/assets/80544792-52cc-43ad-813b-74758ccbf3f8)
+
+**Adding Account to local admin's group**
+
+* Go to properties on new user
+
+* under __Member Of__, add user to group shown below:
+
