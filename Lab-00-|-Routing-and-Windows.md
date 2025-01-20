@@ -42,6 +42,8 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 ![{1E8D81E3-E5B5-4661-BF7E-675500EC81F4}](https://github.com/user-attachments/assets/7d990f75-8c4c-4871-b191-5063503b24d1)
 
+* **DON'T FORGET TO PRESS APPLY!**
+
 * Note: to change computer name follow these steps...
 
 1. Open File Explorer and right click on "This PC"
