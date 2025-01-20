@@ -6,6 +6,8 @@
 
 ![{14007613-9DF2-40BE-8FF6-E18D07583BC0}](https://github.com/user-attachments/assets/de4bf517-1934-4c70-8f64-ddd0f4b9e34a)
 
+Note: for changes to take effect, restart VM
+
 **Initial Config**
 
 ![{3FD36E24-AE4D-4E32-B7BD-5F7D607920A9}](https://github.com/user-attachments/assets/c8ba9988-0a7e-4fa7-bb38-b28f461889b7)
