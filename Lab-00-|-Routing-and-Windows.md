@@ -20,7 +20,7 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 * IPv4 upstream gateway address is 10.0.17.2/24 for WAN
 
-### **Setting up WKS01-kerry**
+### **Setting up wks01-kerry**
 
 **Virtual Network Config**
 
@@ -79,6 +79,31 @@ Settings should look like this:
 **Proof of connection:**
 
 ![{7523BAD2-F092-434D-88E2-6D2EE4A85982}](https://github.com/user-attachments/assets/37f40845-88b6-4e76-be5a-2abfd27d9a20)
+
+### **Setting up ad01-kerry: Server Core**
+
+**Virtual Network Config**
+
+![{1AC634DE-0295-49F5-9FE3-8EB82B3281FA}](https://github.com/user-attachments/assets/5613d82f-cdda-43ed-a0d0-fbd91f3a8d10)
+
+**Initial Config**
+
+![{7B073B00-0A52-4E08-8F89-258A4083AE72}](https://github.com/user-attachments/assets/561836a6-7889-48f6-874b-2270c2e32f9d)
+
+* **IP: 10.0.5.5**
+* **Netmask: 255.255.255.0**
+* **Gateway: 10.0.5.2**
+* **Preferred DNS: 10.0.5.2**
+
+![{6AE3B5D7-60CF-433F-AB4E-89E32CB0C44C}](https://github.com/user-attachments/assets/73c59d29-bb25-4026-8881-7f7947083b8b)
+
+* **New Computer name: ad01-kerry**
+
+**After restart, __sconfig__ should look like this:**
+
+![{9607C11B-D116-4171-8FA6-DC280C1D6A5D}](https://github.com/user-attachments/assets/e1c6d32d-18d6-42f1-ab60-6d06c2bb66c2)
+
+
 
 
 
