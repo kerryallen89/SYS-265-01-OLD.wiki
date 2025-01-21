@@ -103,6 +103,20 @@ Settings should look like this:
 
 ![{9607C11B-D116-4171-8FA6-DC280C1D6A5D}](https://github.com/user-attachments/assets/e1c6d32d-18d6-42f1-ab60-6d06c2bb66c2)
 
+### **Installing AD on Server Core**
+
+![{71DFB7C0-06EA-4D1E-A2C2-30F904DA283A}](https://github.com/user-attachments/assets/208c8304-54c4-4f8d-9adc-f1fbf9d37930)
+
+**Then install the Forest with the following command:**
+
+![{2845B685-6BA8-4EEE-8729-832BCA11AAE1}](https://github.com/user-attachments/assets/dd5cddc7-e064-4a55-80c6-01471b73ed7f)
+
+**After Reset**
+
+![{ADEE0958-9957-4276-9EBD-A3BD6EC59213}](https://github.com/user-attachments/assets/47897ac0-0bc0-40f5-a4b4-49b6c16e9040)
+
+
+
 
 
 
