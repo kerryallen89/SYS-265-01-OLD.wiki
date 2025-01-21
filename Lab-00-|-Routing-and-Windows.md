@@ -16,7 +16,7 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 * WAN address is 10.0.17.100/24
 
-* LAN address is 10.0.17.2/24
+* LAN address is 10.0.5.2/24
 
 * IPv4 upstream gateway address is 10.0.17.2/24 for WAN
 
@@ -65,7 +65,8 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 Settings should look like this:
 
-![{18EEB285-7DC2-4B88-B3BC-CFA46CF64F8C}](https://github.com/user-attachments/assets/70d44af6-c5c9-4a16-bad3-a3d372c30f0a)
+![image](https://github.com/user-attachments/assets/b966fb1b-5a1a-41ca-80bc-698abc7b0001)
+
 
 
 
