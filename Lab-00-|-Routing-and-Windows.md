@@ -67,6 +67,21 @@ Settings should look like this:
 
 ![image](https://github.com/user-attachments/assets/b966fb1b-5a1a-41ca-80bc-698abc7b0001)
 
+### **Configuring PfSense**
+
+![{54A84AE4-E801-41C9-A2C0-0DBA47C331EE}](https://github.com/user-attachments/assets/02736d5e-e216-478c-a744-b04d52196a35)
+
+* **hostname: fw01-yourfirstname**
+* **domain: yourfirstname.local**
+* **primary DNS server: 8.8.8.8**
+* **uncheck block RFC1918 private networks (Step 4)**
+
+**Proof of connection:**
+
+![{B9C21192-ACED-427D-8E45-6601AC0D41E4}](https://github.com/user-attachments/assets/75791090-9ab8-474a-85fc-1959cb9f1307)
+
+
+
 
 
 
