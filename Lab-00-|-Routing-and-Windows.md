@@ -78,7 +78,7 @@ Settings should look like this:
 
 **Proof of connection:**
 
-![{B9C21192-ACED-427D-8E45-6601AC0D41E4}](https://github.com/user-attachments/assets/75791090-9ab8-474a-85fc-1959cb9f1307)
+![{7523BAD2-F092-434D-88E2-6D2EE4A85982}](https://github.com/user-attachments/assets/37f40845-88b6-4e76-be5a-2abfd27d9a20)
 
 
 
