@@ -127,7 +127,12 @@ Settings should look like this:
 
 ![image](https://github.com/user-attachments/assets/633f3f6e-9fdf-48eb-b9c2-f1b348b72ccb)
 
-Inside 
+Inside the network adapter settings, I wasn't able to do configure the Ethernet0 network settings due to the index being invalid. To fix this, I had to find the **ACTUAL** net adapter index for Ethernet0. To do this, I had to go to PowerShell inside CMD and type in the command **Get-NetAdapter**.
+
+![image](https://github.com/user-attachments/assets/12034edb-ac13-4d73-835a-b33ad6bb653c)
+
+* The actual index for Ethernet0 was **5**
+
 
 
 
