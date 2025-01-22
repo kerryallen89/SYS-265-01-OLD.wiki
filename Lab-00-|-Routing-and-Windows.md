@@ -123,6 +123,8 @@ Settings should look like this:
 
 **Initial Config**
 
+![image](https://github.com/user-attachments/assets/4b7bf3a3-5b9b-4a61-8ce0-e9e3494434be)
+
 **Troubleshooting:**
 
 ![image](https://github.com/user-attachments/assets/633f3f6e-9fdf-48eb-b9c2-f1b348b72ccb)
