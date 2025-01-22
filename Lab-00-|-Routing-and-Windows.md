@@ -115,8 +115,19 @@ Settings should look like this:
 
 ![{ADEE0958-9957-4276-9EBD-A3BD6EC59213}](https://github.com/user-attachments/assets/47897ac0-0bc0-40f5-a4b4-49b6c16e9040)
 
-### **Setting up mgmt
+### **Setting up mgmt01-kerry**
 
+**Virtual Network Config**
+
+![image](https://github.com/user-attachments/assets/5641f07a-a67c-4c01-aeac-f548e8534bf9)
+
+**Initial Config**
+
+**Troubleshooting:**
+
+![image](https://github.com/user-attachments/assets/633f3f6e-9fdf-48eb-b9c2-f1b348b72ccb)
+
+Inside 
 
 
 
