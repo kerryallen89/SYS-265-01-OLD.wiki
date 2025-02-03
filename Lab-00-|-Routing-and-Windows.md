@@ -303,6 +303,13 @@ For Mgmt01-kerry:
 
 ![image](https://github.com/user-attachments/assets/e45c1b6f-95c6-410b-b0ea-afb94286753b)
 
+### **New Term 🤔**
+
+**Kerberos Authentication:** 
+* Essentially, it's an authentication protocol which is used to verify the identity of a user or a host. According to Fortinet, Kerberos is "a system or router that provides a gateway between users and the internet." So Kerberos acts as a sudo firewall when it comes to preventing cyber threat actors from entering private networks. 
+
+Source: https://www.fortinet.com/resources/cyberglossary/kerberos-authentication
+
 ***
 ### **Troubleshooting:**
 
