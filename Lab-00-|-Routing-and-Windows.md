@@ -293,11 +293,15 @@ For Mgmt01-kerry:
 
 ![image](https://github.com/user-attachments/assets/236243db-d799-4c86-96de-98f4255b57de)
 
-
+![image](https://github.com/user-attachments/assets/014bdb1f-4ec5-43d7-a092-6624ec408cd9)
 
 `Deliverable 4:  Check the first 3 hops of your route.`
 
+![image](https://github.com/user-attachments/assets/69e212fa-f3d7-4290-8500-eff2d9b39c0f)
+
 `Deliverable 5:  Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.`
+
+![image](https://github.com/user-attachments/assets/e45c1b6f-95c6-410b-b0ea-afb94286753b)
 
 ***
 ### **Troubleshooting:**
