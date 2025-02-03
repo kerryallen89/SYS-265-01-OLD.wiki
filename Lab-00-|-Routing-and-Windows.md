@@ -176,15 +176,131 @@ Using `Active Directory Users and Computers`, create the following named users:
 
 `local user - kerry.allen`
 
-![image](https://github.com/user-attachments/assets/d871fa11-b8cf-4a14-8c0e-8018f163866c)
+![image](https://github.com/user-attachments/assets/c2315ecb-770f-4757-b556-a08e7baccc1d)
 
 `domain admin - kerry.allen-adm`
 
-![image](https://github.com/user-attachments/assets/3fa86b63-258f-4283-8f6e-b68e61e48690)
+![image](https://github.com/user-attachments/assets/e4d47b5a-60c9-4299-bbcb-34b70ab538b6)
+
+Click `Check Names`, and then it will then ask you to enter your login:
+
+![image](https://github.com/user-attachments/assets/450c192f-be77-42ff-b19e-7bcc2998481f)
+
+![image](https://github.com/user-attachments/assets/3abd3118-b57c-4b86-bc4b-a28794ff8650)
+
+![image](https://github.com/user-attachments/assets/a7ef5d1a-90e1-45e0-b86a-897f16508953)
+
+### DNS + Reverse and PTR in MGMT01-kerry
+
+`DNS`
+
+Create a Reverse Lookup Zone for the 10.0.5 network
+
+Create an A record and PTR record for wks01-kerry
+
+* With 10.0.5.100
+
+Create an A record and PTR record for fw01-kerry
+
+* With 10.0.5.2
+
+Manually add the PTR records for ad01 and mgmt01:
+
+* This can be done by going into the Server Manager, and then going to `DNS` and then right-clicking on `AD01-kerry` and then clicking on `DNS Manager`.
+
+**Create a Reverse Lookup Zone for the 10.0.5 network**
+
+![image](https://github.com/user-attachments/assets/c9763f71-71d5-48c5-8b14-4f6f977cb252)
+
+![image](https://github.com/user-attachments/assets/51b4fd92-bd8c-4b54-8748-9d1b387aa8d5)
+
+![image](https://github.com/user-attachments/assets/ab4af308-7245-4c68-9231-cd959a13c88b)
+
+![image](https://github.com/user-attachments/assets/9922e130-615a-4945-b54c-b1b61fe3c0be)
+
+**Create an A or AAAA record for wks01-kerry**
+
+![image](https://github.com/user-attachments/assets/65f0bd71-f4a2-4783-9bab-2719691ab637)
+
+![image](https://github.com/user-attachments/assets/564bc109-1fb3-4caa-9160-2eca4ca515e4)
+
+**Create an A or AAAA record for fw01-kerry**
+
+IP Address is `10.0.5.2`
+
+![image](https://github.com/user-attachments/assets/04226d93-9715-4cb3-9cd7-6ef4f2710499)
+
+**Create an PTR record for ad01-kerry and mgmt01-kerry**
+
+For Ad01-kerry:
+
+* Hit OK
+
+![image](https://github.com/user-attachments/assets/b658a567-624b-476c-a1ce-2eccf96ec9fb)
+
+For Mgmt01-kerry:
+
+* Hit Ok
+
+![image](https://github.com/user-attachments/assets/0383770d-97f6-499a-a38f-e0c4322f1a4b)
+
+**THE RESULTS AYYY! Refresh for records to show up!** 💯
+
+![image](https://github.com/user-attachments/assets/fe026113-f005-430b-8c81-9afb33bb12a7)
+
+**On mgmt01, logout and then re-login as your kerry.allen-adm@kerry.local account.**
+
+* This is used to test if everything went well
+
+![image](https://github.com/user-attachments/assets/93c865c1-e9d5-4a41-a909-465596324bf1)
+
+### Joining WKS01-kerry to Domain
+
+* Be in WKS01-kerry for it to work obv
+
+![image](https://github.com/user-attachments/assets/a824b040-8495-44f7-b271-af6e5b183c18)
+
+![image](https://github.com/user-attachments/assets/76725ef6-7020-4881-bb4a-91b51379cd26)
+
+![image](https://github.com/user-attachments/assets/d932e9d1-8e2b-473c-a7c5-4ca72f619ece)
+
+![image](https://github.com/user-attachments/assets/c4a4b37c-d571-4081-9faa-8eb438125aae)
+
+![image](https://github.com/user-attachments/assets/dd890c32-2fbb-45d3-a7d5-f4253cd3e010)
+
+![image](https://github.com/user-attachments/assets/cb7d57d1-7a94-4a61-afe7-1054484e79b1)
+
+![image](https://github.com/user-attachments/assets/46173a6e-7b75-4e47-9518-fbd3f268c861)
+
+**AND THEN IT WORKED! BOOM!💪 BOOM!💪 BOOM!💪 BOOM!💪 BOOM!💪**
+
+![image](https://github.com/user-attachments/assets/e3a49c82-990a-4835-a021-24dd270d8108)
+***
+
+### Deliverables:
+
+* I logged back into my KERRY\Administrator account for these deliverables
+
+`Deliverable 1:  Invoke powershell on mgmt01 and query the active directory for your three Windows computers:`
+
+![image](https://github.com/user-attachments/assets/52fc3f63-e3d0-47c1-80bb-d164a4833e88)
+
+`Deliverable 2:  Enumerate your two named Domain Users (adjust filter for your name)`
+
+![image](https://github.com/user-attachments/assets/0667f012-9ba9-41fd-a0b5-cbabdb0cf53e)
+
+`Deliverable 3:  Print your DNS Server address and DNS A Records.`
+
+![image](https://github.com/user-attachments/assets/236243db-d799-4c86-96de-98f4255b57de)
 
 
 
-**Troubleshooting:**
+`Deliverable 4:  Check the first 3 hops of your route.`
+
+`Deliverable 5:  Deliverable 3 asked for A records.  Figure out how to enumerate all the PTR records.`
+
+***
+### **Troubleshooting:**
 
 ![image](https://github.com/user-attachments/assets/633f3f6e-9fdf-48eb-b9c2-f1b348b72ccb)
 
@@ -198,11 +314,24 @@ Inside the network adapter settings, I wasn't able to do configure the Ethernet0
 
 ![image](https://github.com/user-attachments/assets/94e4489d-64c6-4093-8769-aff95db68790)
 
-At first, I thought it was an issue with the DNS for AD01-kerry, but I was stil getting the error.
+At first, I thought it was an issue with the DNS for AD01-kerry, but I was still getting the error.
 
 ![image](https://github.com/user-attachments/assets/e2a276e0-3644-4143-90f5-ae2351a0c241)
 
+So I then decided to see if it was an account issue. So I all I did was right-click on AD01-kerry and click `Manage As...` and enter my Administrator credentials which are `KERRY\Administrator` 
 
+![image](https://github.com/user-attachments/assets/6a9a4c4d-38c3-4632-8f75-9beadc338926)
+
+**When joining WKS01-kerry to kerry.local**
+
+I kept getting this error:
+
+![image](https://github.com/user-attachments/assets/62d0d6d5-c4c6-4d9d-b967-888c1799d006)
+
+To fix this I went to:
+* Ethernet0 > Properties > IPv4 Version 4 (TCP/IP) Properties
+* Changed the DNS server to 10.0.5.5
+* Then it worked! 💯 
 
 
 
