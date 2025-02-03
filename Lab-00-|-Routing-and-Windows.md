@@ -44,10 +44,10 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 * **DON'T FORGET TO PRESS APPLY!**
 
-* Note: to change computer name follow these steps...
+* Note: to change computer name, follow these steps...
 
-1. Open File Explorer and right click on "This PC"
-2. Click "Properties" and then click on "Change Settings"
+1. Open File Explorer and right click on “This PC”
+2. Click “Properties” and then click on “Change Settings”
 3. Click "Change" next to "To rename this computer..."
 4. Then type: WKS01-kerry (different for everyone)
 5. Check "firstname" to your real first name
@@ -58,7 +58,7 @@ This screenshot shows my IP configurations in addition to a successful ping to g
 
 1. Go to Control Panel
 2. Click on "Network & Internet"
-3. Click on 'Network and Sharing Center"
+3. Click on "Network and Sharing Center"
 4. Click on "Ethernet0" next to Connections
 5. Click on Properties
 6. Click on "Internet Protocol Version 4 (TCP/IPv4)
@@ -101,7 +101,7 @@ Settings should look like this:
 
 **After restart, __sconfig__ should look like this:**
 
-![{9607C11B-D116-4171-8FA6-DC280C1D6A5D}](https://github.com/user-attachments/assets/e1c6d32d-18d6-42f1-ab60-6d06c2bb66c2)
+![image](https://github.com/user-attachments/assets/bf92919f-2423-4aa6-b9b0-071974d0a3d6)
 
 ### **Installing AD on Server Core**
 
@@ -125,6 +125,65 @@ Settings should look like this:
 
 ![image](https://github.com/user-attachments/assets/4b7bf3a3-5b9b-4a61-8ce0-e9e3494434be)
 
+To connect Mgmt01-kerry to my domain, you can go into CMD and type in the command **sconfig** to pull up the server configuration options:
+
+![image](https://github.com/user-attachments/assets/5878feb1-a0db-4a04-bf96-eb95abcb0540)
+
+Go into the settings to change the Domain to your domain which you configured on AD01, which for me is **kerry.local,** and then enter the password for that Administrator account. 
+
+It will then show a successful switch to your local domain, after a force restart:
+
+![image](https://github.com/user-attachments/assets/230177d5-5e42-4044-b8b9-733b9168d98a)
+
+**Installing Features on Mgmt01-kerry:**
+
+> Where I [referenced](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/remote-server-administration-tools) how to do it
+
+* `control panel`
+* `programs`
+* `Turn windows features on or off`
+
+![image](https://github.com/user-attachments/assets/dfe043c5-6e00-4e48-aee3-223336febf69)
+
+* `server manager`
+* `manage`
+* `add roles and features`
+
+![image](https://github.com/user-attachments/assets/08c94e76-8057-494c-9ac1-c4de73b9e6c6)
+
+**ADD THESE FEATURES ONLY**
+
+Should look like this when done 💯 
+
+![image](https://github.com/user-attachments/assets/177c0741-828e-46a2-a6e2-948ed26e6198)
+
+### Using Server Manager on Mgmt01, add Ad01 to the list of Managed Servers:
+
+> How to do that is [here:](https://learn.microsoft.com/en-us/windows-server/administration/server-manager/add-servers-to-server-manager)
+
+* `add server`
+
+![image](https://github.com/user-attachments/assets/d304ec63-0ec2-49e2-9d2d-43b31b478761)
+
+![image](https://github.com/user-attachments/assets/1a33b7d3-0c95-49a1-b32d-eb50ef7e58fd)
+
+### Creating named users:
+
+Using `Active Directory Users and Computers`, create the following named users:
+* `kerry.allen` (normal user)
+* `kerry.allen-adm` (named domain user)
+* Add your `-adm` account to the Domain Admins group
+
+`local user - kerry.allen`
+
+![image](https://github.com/user-attachments/assets/d871fa11-b8cf-4a14-8c0e-8018f163866c)
+
+`domain admin - kerry.allen-adm`
+
+![image](https://github.com/user-attachments/assets/3fa86b63-258f-4283-8f6e-b68e61e48690)
+
+
+
 **Troubleshooting:**
 
 ![image](https://github.com/user-attachments/assets/633f3f6e-9fdf-48eb-b9c2-f1b348b72ccb)
@@ -134,6 +193,16 @@ Inside the network adapter settings, I wasn't able to do configure the Ethernet0
 ![image](https://github.com/user-attachments/assets/12034edb-ac13-4d73-835a-b33ad6bb653c)
 
 * The actual index for Ethernet0 was **5**
+
+**Adding AD01-kerry to Mgmt01-kerry's Server Manager:**
+
+![image](https://github.com/user-attachments/assets/94e4489d-64c6-4093-8769-aff95db68790)
+
+At first, I thought it was an issue with the DNS for AD01-kerry, but I was stil getting the error.
+
+![image](https://github.com/user-attachments/assets/e2a276e0-3644-4143-90f5-ae2351a0c241)
+
+
 
 
 
