@@ -147,3 +147,53 @@ Contents of new snmpd.conf:
 ![image](https://github.com/user-attachments/assets/4c1ee95b-0242-4b85-b014-35e3f7c50555)
 
 ![image](https://github.com/user-attachments/assets/fbcb0ebc-0ae6-4885-ac01-d4e044054946)
+
+***
+### Installing SNMP Services on Ad01-kerry
+
+**Go to Server Manager on Mgmt01-kerry**
+
+![image](https://github.com/user-attachments/assets/acd5493f-6e5d-4221-b0e9-399558edb903)
+
+* **Make sure when installing the features, to have the server selection be `ad01-kerry.kerry.local` and nothing is changing other than one thing in features.**
+
+![image](https://github.com/user-attachments/assets/6f2645fe-fb0c-4ef6-8c4e-bab225e2896e)
+
+![image](https://github.com/user-attachments/assets/8ae8f4bd-a69b-4c0f-9e7e-392980901779)
+
+![image](https://github.com/user-attachments/assets/f1e55d0a-4b7b-4096-b196-4ed25b1b0b39)
+
+***
+
+### Installing SNMP Tools on Mgmt01-kerry
+
+**Stay in Server Manager on Mgmt01-kerry**
+
+![image](https://github.com/user-attachments/assets/9529f88e-da29-4862-9ace-1239cd548513)
+
+* **Make sure when installing the features, to have the server selection be `mgmt01-kerry.kerry.local` and nothing is changing other than one thing in features.**
+
+![image](https://github.com/user-attachments/assets/330941ac-aba6-4af1-a29e-623bd5bc1b3c)
+
+![image](https://github.com/user-attachments/assets/fc10fdb6-572d-45c1-9346-922e7c032d7e)
+
+* When replicating Lab, don't select `SMTP Server Tools` that was a misclick on my part but it shouldn't effect the process at hand 💯 
+
+![image](https://github.com/user-attachments/assets/fd544bd2-292d-4d9b-a64a-98eb785f9105)
+
+***
+
+### Enable Remote Management on Ad01-kerry
+
+**Remote Computer Management does not work immediately for our remote AD01 Server due to firewall restrictions as seen in the error message.**
+
+![image](https://github.com/user-attachments/assets/37d5bd7a-f9d3-414f-8860-0a5d41b8e4dd)
+
+![image](https://github.com/user-attachments/assets/98e3c4df-1d83-49c3-9397-5716e5ab4310)
+
+**We can fix this by invoking a remote PowerShell session with Ad01-kerry from Mgmt01-kerry. This is how it's done 💯**
+
+**Change the firewall rules by enabling the "Remote Event Log Management" Firewall Group**
+
+* To log into the admin user on Ad01-kerry, we must run PowerShell on a different user and then use the username `KERRY\Administrator` which is the mgmt01-kerry admin user
+* Then log in as the admin user, we must run this command:
