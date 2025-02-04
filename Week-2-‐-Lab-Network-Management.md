@@ -23,6 +23,14 @@ Now start SSH:
 
 ![image](https://github.com/user-attachments/assets/d5f2aea4-4bd4-4c2c-850f-88c17d2248e1)
 
+**Added to the DNS Server with both Forward and Reverse Lookup Zones:**
 
+![image](https://github.com/user-attachments/assets/a22c51a8-5466-42b7-9af6-c927cd370f10)
 
+![image](https://github.com/user-attachments/assets/c0145103-33d8-4b99-9eae-90ed84dfa842)
+
+***
+### Configuring fw01's SNMP Service
+
+Figure out how to `enable` SNMP services on pfSense. Fill out the SNMP Daemon settings, and pay attention to the community string. Make sure to Bind SNMP to the LAN interface. Use your name for the System Contact.
 
