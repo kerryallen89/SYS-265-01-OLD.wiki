@@ -197,3 +197,7 @@ Contents of new snmpd.conf:
 
 * To log into the admin user on Ad01-kerry, we must run PowerShell on a different user and then use the username `KERRY\Administrator` which is the mgmt01-kerry admin user
 * Then log in as the admin user, we must run this command:
+
+![image](https://github.com/user-attachments/assets/8dcfb0af-3788-4df8-9a95-7c03c858936c)
+
+
