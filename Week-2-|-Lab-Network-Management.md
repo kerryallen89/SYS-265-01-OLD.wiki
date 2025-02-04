@@ -29,7 +29,9 @@ Now start SSH:
 
 ![image](https://github.com/user-attachments/assets/c0145103-33d8-4b99-9eae-90ed84dfa842)
 
+
 ***
+
 ### Configuring fw01's SNMP Service
 
 Figure out how to `enable` SNMP services on pfSense. Fill out the SNMP Daemon settings, and pay attention to the community string. Make sure to Bind SNMP to the LAN interface. Use your name for the System Contact.
@@ -96,7 +98,7 @@ This is how you restart the SNMP service:
 
 ![image](https://github.com/user-attachments/assets/4296b755-0290-4b8e-9bf6-fe5fd447cd4e)
 
-***
+> 
 ### Install SNMPD (a SNMP Server) on Web01-kerry:
 
 By now you should be remotely managing your Linux systems from MGMT01 via PuTTY or Powershell/SSH and a named sudo account.
@@ -113,7 +115,6 @@ The default snmp configuration does not suit our purpose. Make a backup copy of 
 **Make a copy of the file first**
 
 ![image](https://github.com/user-attachments/assets/85d5d4eb-3153-4029-a76c-488658c341c8)
-
 
 * Copying contents of one file into another is shown here on [SuperUser](https://superuser.com/questions/548447/copying-from-one-file-to-another-using-nano-editor)
 * This can be done easier with `sudo cp snmpd.conf snmpd_copy.conf` and then removing the previous `snmpd.conf` by doing `sudo rm snmpd.conf` and then remaking it by running `sudo nano snmpd.conf`. I will be doing this for future reference, but the link above contains commands for Nano I had no idea about.
@@ -148,7 +149,7 @@ Contents of new snmpd.conf:
 
 ![image](https://github.com/user-attachments/assets/fbcb0ebc-0ae6-4885-ac01-d4e044054946)
 
-***
+> 
 ### Installing SNMP Services on Ad01-kerry
 
 **Go to Server Manager on Mgmt01-kerry**
@@ -163,7 +164,7 @@ Contents of new snmpd.conf:
 
 ![image](https://github.com/user-attachments/assets/f1e55d0a-4b7b-4096-b196-4ed25b1b0b39)
 
-***
+> 
 
 ### Installing SNMP Tools on Mgmt01-kerry
 
@@ -181,7 +182,7 @@ Contents of new snmpd.conf:
 
 ![image](https://github.com/user-attachments/assets/fd544bd2-292d-4d9b-a64a-98eb785f9105)
 
-***
+> 
 
 ### Enable Remote Management on Ad01-kerry
 
@@ -200,4 +201,74 @@ Contents of new snmpd.conf:
 
 ![image](https://github.com/user-attachments/assets/8dcfb0af-3788-4df8-9a95-7c03c858936c)
 
+![image](https://github.com/user-attachments/assets/08c1796f-89e7-4513-8656-4a2b410f97f7)
 
+**Now try entering Computer Management again**
+
+![image](https://github.com/user-attachments/assets/6ad62e7f-c288-4222-b012-fcd2fd523676)
+
+> 
+### SNMP Service Security Properties on Ad01-kerry
+
+![image](https://github.com/user-attachments/assets/e0aba146-da38-4bed-a732-edc32705c2ef)
+
+**Edit `localhost` to `nmon01-kerry`**
+
+![image](https://github.com/user-attachments/assets/9f9c14f7-4ae9-4738-a967-82231e051926)
+
+**Then add `SYS265` as an Accepted Community Name**
+
+![image](https://github.com/user-attachments/assets/e1a9f764-0d0d-4250-9248-4c005726bcdc)
+
+**Then hit Apply and OK**
+
+![image](https://github.com/user-attachments/assets/60a8edae-4800-47d6-9391-c745b7715109)
+
+**Restart the service**
+
+![image](https://github.com/user-attachments/assets/bcdc11f2-3567-4d41-845a-7adb052ca34a)
+
+> 
+
+### Query Ad01-kerry from Nmon01-kerry
+
+**From nmon01, find out how much SNMP information is available. In this case, 11843 lines were returned from the SNMP query to ad01.**
+
+![image](https://github.com/user-attachments/assets/7d5bc30f-7a6d-451b-b0ed-defebd0696dc)
+
+* NOTE: its `-l` not `-1` and the bottom number isn't a part of the command, I kept getting tripped up
+
+### Deliverable 3.  Provide the output of the SNMP system values on ad01 with the following command:
+
+![image](https://github.com/user-attachments/assets/a9598bbd-5845-4779-8b3f-83355fc0300f)
+
+> 
+
+### Capturing SNMP packets Nmon01-kerry -> Web01-kerry
+
+On web01, run [tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html) listening to your primary interface, port 161 (udp/tcp), capturing 10 packets and dumping the packets in [ASCII](https://en.wikipedia.org/wiki/ASCII) format.
+
+![image](https://github.com/user-attachments/assets/1c1ff3b8-d99f-49cf-973a-26a2cd8597bd)
+
+**Now we need to see if we have Tcpdump, if not we have to install it 💯 **
+
+![image](https://github.com/user-attachments/assets/64af771f-eb75-4e72-ace8-e89c900bcd28)
+
+![image](https://github.com/user-attachments/assets/0b4815c7-b4f5-42a2-95b1-e7021f457057)
+
+**On Nmon01-kerry, run your previous system query again Web01-kerry**
+
+![image](https://github.com/user-attachments/assets/7df35621-add0-4014-b2fe-1ee19588a171)
+
+### Deliverable 4.  Provide a screenshot from the tcpdump session on web01 that shows the clear text community string.  Remember, anyone in a position to grab packets between nmon01 and the target can see this string.
+
+![image](https://github.com/user-attachments/assets/dc2b317e-dc72-4322-ba5e-8267f5b92e77)
+
+**How I got this to work:**
+* Firstly, you have to have **BOTH** PuTTy Instances open (Web01-kerry and Nmon01-kerry)
+* Then, run the command `sudo tcpdump -i ens192 port 161 -c10 -AAA` in the web01-kerry terminal
+* After that, you run the command `snmpwalk -Os -c SYS265 -v2c Web01-kerry system` in the Nmon01-kerry PuTTy terminal
+
+Would look something like this 💯 
+
+![image](https://github.com/user-attachments/assets/b40aac71-1f54-40c6-9bcb-f43a83b9a057)
