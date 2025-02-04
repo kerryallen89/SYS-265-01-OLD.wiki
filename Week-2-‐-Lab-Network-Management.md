@@ -12,7 +12,7 @@
 
 * Make sure network adapter is on **LAN**
 
-Disable Root SSH:
+### Disable Root SSH:
 
 *  Disable remote root ssh access within the PermitRootLogin no flag in /etc/ssh/sshd_config file.
 *  Use the command vi /etc/ssh/sshd_config
@@ -22,5 +22,7 @@ Disable Root SSH:
 Now start SSH:
 
 ![image](https://github.com/user-attachments/assets/d5f2aea4-4bd4-4c2c-850f-88c17d2248e1)
+
+
 
 
