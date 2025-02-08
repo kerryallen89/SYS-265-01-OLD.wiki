@@ -120,4 +120,8 @@ Write-Host "DNS IP: $DNSServer"
 * Gateway's IP
 * DNS' IP
 
+![image](https://github.com/user-attachments/assets/7c1c7f4d-0881-4e36-8925-bab389c9d03d)
+
+
+
 
