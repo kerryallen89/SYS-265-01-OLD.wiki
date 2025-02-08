@@ -80,7 +80,27 @@ Open Command Prompt and Run:
 **The PowerShell Script Used:**
 
 ````
+# Used to locate the Domain User and then assign it to a variable
+$DomainUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().name
 
+# Get the IPv4 address of the current computer (ie. Wks01-kerry)
+$IPv4Address = Get-NetIPAddress | Where-Object { $_.AddressFamily -eq "IPv4" -and $_.PrefixLength -eq 24 }
+
+# Get the DHCP Server IP
+$DHCPServerIP = Get-WmiObject -Class Win32_NetworkAdapterConfiguration | Where-Object { $_.DHCPEnabled -eq $true } | Select-Object -ExpandProperty DHCPServer
+
+# Get the Gateway IP
+$GatewayIP = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | ForEach-Object { $_.IPv4DefaultGateway | Select-Object -ExpandProperty NextHop })
+
+# Get DNS Server Address
+$DNSServer = Get-DnsClientServerAddress | Select-Object -ExpandProperty ServerAddresses
+
+# Output the Network Information
+Write-Host "Named Domain User: $DomainUser"
+Write-Host "IPv4 Address: $($IPv4Address.IPAddress)"
+Write-Host "DHCP Server IP: $DHCPServerIP"
+Write-Host "Gateway IP: $GatewayIP"
+Write-Host "DNS IP: $DNSServer"
 ````
 
 
