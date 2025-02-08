@@ -1,6 +1,5 @@
 ### Installing DHCP tools to Windows AD Core
 
-***
 
 **Go to Server Manager on Mgmt01-kerry**
 
@@ -22,7 +21,6 @@
 
 ### Configuring DHCP Server + New Scope
 
-***
 
 ![image](https://github.com/user-attachments/assets/4f4e636f-c068-4c40-9a0e-92976f7190fa)
 
@@ -54,3 +52,52 @@ On page labeled **Router (Default Gateway)** add the IP Address:
 After this step, just complete the Wizard with all the default options it throws up :)
 
 ### Configuring Wks01-kerry
+
+**Steps to take beforehand:**
+* Go to Ethernet IPv4 Settings
+* Configure it to `Automatic` instead of `Manual`
+
+![image](https://github.com/user-attachments/assets/04008f20-09a4-4607-ae2c-9d381807cb48)
+
+Open Command Prompt and Run:
+* ipconfig /release
+* ipconfig /renew
+* ipconfig /all
+
+![image](https://github.com/user-attachments/assets/168ec646-6678-47c6-83e7-eb3539d7f361)
+
+![image](https://github.com/user-attachments/assets/2d303b2e-9462-4668-a50f-fde2b5101a88)
+
+![image](https://github.com/user-attachments/assets/c9903050-05fb-4e47-8c08-bac820a2bc7f)
+
+### Creating a PowerShell Script that locates the following info:
+* Named Domain User: kerry.allen-adm
+* IPv4 Address: 10.0.5.150
+* DHCP Server IP: 10.0.5.5
+* Gateway IP: 10.0.5.2
+* DNS IP: 10.0.5.5
+
+**The PowerShell Script Used:**
+
+````
+
+````
+
+
+### Deliverables:
+
+***
+
+**Deliverable 1: Log into wks01 as your named domain admin and configure the Network Adapter such that the IP address and DNS server are retrieved automatically from your new DHCP server.**
+
+![image](https://github.com/user-attachments/assets/65f87117-71c2-49ff-8f9c-85621c523ddd)
+
+**Deliverable 2: Create a focused Powershell script “dhcp_check.ps1” (with relevant comments) which provides at least the relevant data elements below:**
+
+* Named Domain User
+* IPv4 Address 
+* DHCP Server's IP
+* Gateway's IP
+* DNS' IP
+
+
