@@ -64,11 +64,11 @@ Open Command Prompt and Run:
 * ipconfig /renew
 * ipconfig /all
 
-![image](https://github.com/user-attachments/assets/168ec646-6678-47c6-83e7-eb3539d7f361)
+![image](https://github.com/user-attachments/assets/f6a959ee-1c22-479c-bad0-e6ad04a88e07)
 
-![image](https://github.com/user-attachments/assets/2d303b2e-9462-4668-a50f-fde2b5101a88)
+![image](https://github.com/user-attachments/assets/38eec477-d4df-4c22-8e65-359f6e0852ec)
 
-![image](https://github.com/user-attachments/assets/c9903050-05fb-4e47-8c08-bac820a2bc7f)
+![image](https://github.com/user-attachments/assets/f010e506-118b-43ef-a08e-cc7705b2ba70)
 
 ### Creating a PowerShell Script that locates the following info:
 * Named Domain User: kerry.allen-adm
@@ -110,7 +110,7 @@ Write-Host "DNS IP: $DNSServer"
 
 **Deliverable 1: Log into wks01 as your named domain admin and configure the Network Adapter such that the IP address and DNS server are retrieved automatically from your new DHCP server.**
 
-![image](https://github.com/user-attachments/assets/65f87117-71c2-49ff-8f9c-85621c523ddd)
+![image](https://github.com/user-attachments/assets/58f3d73f-2f0b-452b-b616-1dad967460d7)
 
 **Deliverable 2: Create a focused Powershell script “dhcp_check.ps1” (with relevant comments) which provides at least the relevant data elements below:**
 
@@ -120,7 +120,8 @@ Write-Host "DNS IP: $DNSServer"
 * Gateway's IP
 * DNS' IP
 
-![image](https://github.com/user-attachments/assets/7c1c7f4d-0881-4e36-8925-bab389c9d03d)
+![image](https://github.com/user-attachments/assets/474c8584-6f91-4307-aeaf-b5094237d1bf)
+
 
 
 
