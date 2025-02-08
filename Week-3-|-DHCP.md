@@ -52,3 +52,5 @@ On page labeled **Router (Default Gateway)** add the IP Address:
 * Then click **Add**
 
 After this step, just complete the Wizard with all the default options it throws up :)
+
+### Configuring Wks01-kerry
