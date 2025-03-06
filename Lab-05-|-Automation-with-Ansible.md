@@ -217,7 +217,155 @@ As the deployer user on controller, create an RSA keypair with a passphrase prot
 ````
 ssh-keygen -t rsa -C "sys265"
 ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible01-kerry
-ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible02-lily
+ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible02-kerry
 ````
 
 ![image](https://github.com/user-attachments/assets/66427fdd-ac8a-4757-ae3b-eddaa9322677)
+
+![image](https://github.com/user-attachments/assets/d2fed660-e11e-4bf3-907a-494ce1572690)
+
+![image](https://github.com/user-attachments/assets/b0c1d32d-a60f-4ea7-941e-c3a8fc589bd5)
+
+**ssh-agent allows for you to decrypt your private key for about four hours. This allows you to only have to type your passphrase once every four hours. The eval command tests to see if ssh-agent is running, and if it isn't, it will then run it.**
+
+![image](https://github.com/user-attachments/assets/e799e9be-274e-4b3e-ada0-589a35a6d065)
+
+## Deliverable 4.  Demonstrate passwordless ssh with rsa authentication to both ansible1 and ansible2 from the controller.  Provide a screenshot similar to the one below that shows passwordless authentication and then passwordless elevation to root on each system.
+
+![image](https://github.com/user-attachments/assets/e2b738d3-3f57-48bc-acb0-89891d456e93)
+
+## First run
+
+Setup the following directory hierarchy and inventory file on controller-yourname.  The assumption is that ansible1-yourname and ansible2-yourname resolve via DNS.  Run the first ansible ping.  
+
+![image](https://github.com/user-attachments/assets/30ec5a3a-d21e-414e-a0c1-f6ea1499d848)
+
+![image](https://github.com/user-attachments/assets/bbf2d4bd-f4e7-4651-bd99-71ecff68360a)
+
+**Try a few ad-hoc operating system commands similar to the use of id below.**
+
+![image](https://github.com/user-attachments/assets/dbd0e690-931b-4fae-bc15-bfbd0dca0d93)
+
+## Deliverable 5.  Provide a screenshot of one of your executed commands (not id)
+
+````
+ansible all -a "free -m" -i inventory.txt
+````
+![image](https://github.com/user-attachments/assets/5520ee52-f1e9-4bc6-ae29-c5f004682840)
+
+NOTE: Credit to Lily Pouliot's [github](https://github.com/LPouliot/Soph-Spring-SYS-265-System-Admin-II/wiki/Lab%E2%80%9006#deliverable-5--provide-a-screenshot-of-one-of-your-executed-commands-not-id) for this command. The **-a "free -m"** command shows how much memory each VM has, it also shows how much is used up and what's available. 
+
+## Updating your inventory
+
+Update your inventory to categorize your ansible2 host by type.  Then test ping against just the hosts under the [webmin] tag
+
+![image](https://github.com/user-attachments/assets/6b2ed30c-b9a3-4070-be10-4b99e4034b75)
+
+````
+ansible webmin -m ping -i inventory.txt
+````
+
+![image](https://github.com/user-attachments/assets/f93ad10b-c3c3-4fe0-9a0b-acc56e0497cb)
+
+## webmin playbook installation
+
+Ansible Galaxy is similar to Docker Hub, and contains a rich set of Ansible scripts.  We are going to use a relatively simple script that installs an administration tool on Rocky server.
+
+![image](https://github.com/user-attachments/assets/233b8918-a3c8-4514-b23a-e417ba01775e)
+
+Configure the inventory so that ansible2 is in the webmin group.  Create a playbook called webmin.yml within the roles directory that has the displayed content. Don't use tabs, use two spaces for indentation. 
+
+![image](https://github.com/user-attachments/assets/614fdbd0-8c5f-4586-8fda-40cd6d8830f3)
+
+## Execute the playbook (may take a moment):
+
+````
+cd ..
+ansible-playbook -i inventory.txt roles/webmin.yml
+````
+
+### **Troubleshooting w/ Ansible Playbook**
+
+**Got this error when trying to use the ansible playbook. To fix, I had to install Webmin. The instructions can be found [here:](https://www.digitalocean.com/community/tutorials/how-to-install-webmin-on-debian-10) (Credit to Lily Pouliot once again)**
+
+**Unfortunately that didn't work 😢, prob because it was for Debian 10 and not Rocky. As Lily's solution helped me so far, I will be also doing this on Ansible02-kerry instead of Controller just for simplicity.**
+
+![image](https://github.com/user-attachments/assets/9763f0c6-9d4e-4264-bc1f-1621cd3ad257)
+
+**The guide Lilly used is [here:](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-webmin-on-centos-7)**
+
+![image](https://github.com/user-attachments/assets/36e49666-43f8-4a88-ae0f-b47934424226)
+
+![image](https://github.com/user-attachments/assets/be815a21-f1c1-490f-96fb-10ea75048ef5)
+
+### **IT WORKED LETS GOOOOOOOOOOOOOOO**
+
+![image](https://github.com/user-attachments/assets/36ab075a-12c4-4db9-9e53-d1f19ddb9f4c)
+
+**It took me a bit to get the website to load**
+* All I had to do was restart the playbook while loading into the website which is weird but it worked
+* For the login details, use root and the champlain password
+
+![image](https://github.com/user-attachments/assets/03a557a8-9cc2-484d-a5a1-45b05d62361e)
+
+## Deliverable 6.  Provide a screenshot that shows some aspect of Webmin's logged-in interface like the one shown below:
+
+![image](https://github.com/user-attachments/assets/9b97df44-5d04-4057-9969-a92ca3f5c3ae)
+
+## Ansible Galaxy
+
+Head over to galaxy.ansible.com and spend some time looking for roles that are built for CentOS, Redhat or EL version 7.
+
+**I saw this portion was optional so I didn't do it, but it would be pretty cool to do this as a future project!**
+
+### For this portion, get rid of ansible02-kerry as the next deliverable will be for ansible01-kerry
+
+````
+cd ansible
+nano inventory.tst
+````
+
+![image](https://github.com/user-attachments/assets/4faeb65a-65a6-43d3-809a-dca89fe225d5)
+
+I then added a new port 80 to the ansible01-kerry firewall
+
+````
+sudo firewall-cmd --permanent --add-port=80/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --query-port=80/tcp
+````
+
+![image](https://github.com/user-attachments/assets/92a96131-7f72-47e6-9422-ba45b9e1a445)
+
+### If you download this role, it will create a simple apache server. The website for Ansible Galaxy can be found [here:](https://galaxy.ansible.com/ui/standalone/roles/allanroque/deploy_apache_server/documentation/)
+
+* Once again credit to Lily Pouliot for the guide on how to download Ansible Galaxy, shes the goat. But basically the rundown for this is that this role will provide a straightfoward Apache web server installation, which is perfect for testing and demo purposes. Its specifically designed to be straightfoward and simple to allow enabliong quick deployment of an Apache enviornment that is fit for devlopment, demos, or educational use. 
+
+````
+cd ansible/roles
+ansible-galaxy role install allanroque.deploy_apache_server
+````
+
+![image](https://github.com/user-attachments/assets/b5b7750b-8b69-4370-859a-9dc591a3004d)
+
+### Create a new yml file that is called apache.yml in the roles directory
+
+````
+cd roles
+nano apache.yml
+````
+
+![image](https://github.com/user-attachments/assets/3e98648d-05ff-45c0-863f-386bc0710e67)
+
+````
+cd ..
+ansible-playbook -i inventory.txt roles/apache.yml
+````
+## Deliverable 7:  Deploy a different role to ansible1.  Provide a screenshot of your successful playbook execution
+
+![image](https://github.com/user-attachments/assets/b24ed105-2827-4b3e-868c-66a86b920e78)
+
+
+
+
+
