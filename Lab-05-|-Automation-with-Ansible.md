@@ -55,6 +55,7 @@ sudo nano /etc/hostname
 
 ````
 su - deployer / kerry 
+
 sudo nano /etc/cloud/cloud.cfg
 ````
 
@@ -67,7 +68,9 @@ sudo reboot
 
 ````
 nano /etc/ssh/sshd_config
+
 sudo service ssh restart
+
 sudo service ssh start
 ````
 ![image](https://github.com/user-attachments/assets/97f7fc3e-c6da-4761-a2ca-b553d14cfd10)
@@ -102,7 +105,9 @@ sudo service ssh start
 
 ````
 useradd deployer
+
 passwd deployer
+
 usermod -aG wheel deployer
 ````
 ![image](https://github.com/user-attachments/assets/07bf0c14-9a05-47f5-8669-a47516337507)
@@ -113,8 +118,11 @@ usermod -aG wheel deployer
 
 ````
 sudo -i
+
 nano /etc/ssh/sshd_config
+
 systemctl restart sshd
+
 systemctl start sshd
 ````
 
@@ -142,6 +150,7 @@ systemctl start sshd
 
 ````
 systemctl restart NetworkManager
+
 systemctl status NetworkManager
 ````
 
@@ -151,7 +160,9 @@ systemctl status NetworkManager
 
 ````
 useradd deployer
+
 passwd deployer
+
 usermod -aG wheel deployer
 ````
 ![image](https://github.com/user-attachments/assets/e2f30c0b-2f38-45ba-8e80-e1cf9dd135ac)
@@ -162,8 +173,11 @@ usermod -aG wheel deployer
 
 ````
 sudo -i
+
 nano /etc/ssh/sshd_config
+
 systemctl restart sshd
+
 systemctl start sshd
 ````
 
@@ -216,7 +230,9 @@ As the deployer user on controller, create an RSA keypair with a passphrase prot
 
 ````
 ssh-keygen -t rsa -C "sys265"
+
 ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible01-kerry
+
 ssh-copy-id -i ~/.ssh/id_rsa.pub deployer@ansible02-kerry
 ````
 
@@ -281,6 +297,7 @@ Configure the inventory so that ansible2 is in the webmin group.  Create a playb
 
 ````
 cd ..
+
 ansible-playbook -i inventory.txt roles/webmin.yml
 ````
 
@@ -322,6 +339,7 @@ Head over to galaxy.ansible.com and spend some time looking for roles that are b
 
 ````
 cd ansible
+
 nano inventory.tst
 ````
 
@@ -331,7 +349,9 @@ I then added a new port 80 to the ansible01-kerry firewall
 
 ````
 sudo firewall-cmd --permanent --add-port=80/tcp
+
 sudo firewall-cmd --reload
+
 sudo firewall-cmd --query-port=80/tcp
 ````
 
@@ -359,13 +379,112 @@ nano apache.yml
 
 ````
 cd ..
+
 ansible-playbook -i inventory.txt roles/apache.yml
 ````
 ## Deliverable 7:  Deploy a different role to ansible1.  Provide a screenshot of your successful playbook execution
 
 ![image](https://github.com/user-attachments/assets/b24ed105-2827-4b3e-868c-66a86b920e78)
 
+## Deliverable 8:  Provide a screenshot of your new service functionality from a remote client perspective.
+
+![image](https://github.com/user-attachments/assets/48ddd2a8-3c83-45a6-b8e5-cfad61b6b89c)
+
+## Preparing MGMT01 for Ansible
+
+Beginning in Spring of 2021, we start using SSH services on Windows Systems in lieu of WinRM, so these instructions may be different from ones you have seen before.  OpenSSH may have been pre-installed on MGMT01 and on WKS01, but is not typically default. 
+
+If installing it becomes funky (i.e. looks like it can install, but actually doesn’t), then there are 2 usual options: a) it's possible the Windows Update service needs to be Automatically enabled and host restarted, or b) navigate through OpenSSH’s Github to select + install the correct .msi installer file, which bypasses Windows Update Services enablement.
+
+### Make sure OpenSSH is running on mgmt01
+
+![image](https://github.com/user-attachments/assets/a091d906-9596-461f-86b6-7d7d912d1585)
+
+![image](https://github.com/user-attachments/assets/9047ec75-c568-4875-91c8-fe1abefbdcaa)
+
+**Since I don't see it in Services, I must install it. To do this, go into a administrator powershell prompt and enter the following:**
+
+````
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+Start-Service sshd
+
+Set-Service -Name sshd -StartupType 'Automatic'
+````
+
+## Troubleshooting OpenSSH
+
+Why wouldn't there be issues yah know ☹️ 
+
+Unfortunately when trying to do "add-windowscapability" I was unable to do so as the service couldn't be started. It said it was due to it being disabled or because it has no enabled devices associated with it. I couldn't get rid of it despite trying these solutions below:
+
+* [Installing and Enabling OpenSSH on Windows](https://docs.ssw.splashtop.com/docs/installing-and-enabling-openssh-on-windows)
+* [Get Started with OpenSSH for Windows](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse?tabs=gui)
+
+![image](https://github.com/user-attachments/assets/db8546f7-d008-4300-8b90-b4cdea1c481f)
 
 
+### Troubleshooting, yay....
 
+* The ssh froze a bunch and I finally got one that straight up suspended itself after a couple of minutes.
 
+![image](https://github.com/user-attachments/assets/2f98333f-eabc-494a-8fb6-bf19869471f0)
+
+* **THE FOLLOWING SOLUTION IS FROM [SAVANNAH CIAK](https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Deep-Dive-into-Ansible-%26-SSH%3A-Part-2-on-Windows#troubleshooting-openssh-installation), THE GOAT TOO!**
+
+![image](https://github.com/user-attachments/assets/56161ddf-d0f9-4649-8fb1-2710f83ee6d4)
+
+![image](https://github.com/user-attachments/assets/208d2a1a-c181-477c-b81d-793793500588)
+
+Download the latest release from https://github.com/PowerShell/Win32-OpenSSH/releases, then perform the following commands in an ADMINSTRATOR POWERSHELL INSTANCE:
+
+````
+PS C:\Windows\system32> Unblock-File C:\Users\kerry.allen-adm\Downloads\OpenSSH-Win64.zip
+
+PS C:\Windows\system32> Expand-Archive C:\Users\kerry.allen-adm\Downloads\OpenSSH-Win64.zip -DestinationPath .
+
+PS C:\Windows\system32> Copy-Item -Recurse C:\Users\kerry.allen-adm\Downloads\OpenSSH-Win64\ 'C:\'
+
+PS C:\Windows\system32> &icacls C:\OpenSSH-Win64\libcrypto.dll /grant Everyone:RX
+
+````
+**Then run the install-sshd.ps1 from the folder:**
+
+![image](https://github.com/user-attachments/assets/f2c1d4bb-9cfd-4d7c-9351-00b3859e53e5)
+
+**Set the startup to automatic with the follwing commands:**
+````
+PS C:\Windows\system32> &sc.exe config sshd start= auto
+
+PS C:\Windows\system32> &sc.exe config ssh-agent start= auto
+````
+**Start the OpenSSH Authentication Agent and SSH Server services with these commands:**
+````
+PS C:\Windows\system32> &sc.exe start sshd
+
+PS C:\Windows\system32> &sc.exe start ssh-agent
+````
+Finally, open port 22/tcp on the firewall:
+
+````
+netsh advfirewall firewall add rule name="Open Port 22" dir=in action=allow protocol=TCP localport=22
+````
+
+## Set Powershell to be the Default Shell for SSH
+
+If you get a normal command prompt when logging in over SSH, Run the following 2 commands to change the ssh shell to powershell (*Could Copy/Paste this, instead of typing)
+
+````
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+````
+
+![image](https://github.com/user-attachments/assets/5be329d6-b5d8-4ead-bea5-bdb2dcb22d64)
+
+### Troubleshooting, yay....
+
+Why wouldn't there be more issues ☹️ 
+* The ssh froze a bunch and I finally got one that straight up suspended itself after a couple of minutes.
+
+![image](https://github.com/user-attachments/assets/2f98333f-eabc-494a-8fb6-bf19869471f0)
