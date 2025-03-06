@@ -485,6 +485,6 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 ### Troubleshooting, yay....
 
 Why wouldn't there be more issues ☹️ 
-* The ssh froze a bunch and I finally got one that straight up suspended itself after a couple of minutes.
+* My login credentials for kerry.allen-adm@kerry.local@mgmt01-kerry aren't working, either they don't exist or if I ever made them I am putting the wrong password in.
 
-![image](https://github.com/user-attachments/assets/2f98333f-eabc-494a-8fb6-bf19869471f0)
+![image](https://github.com/user-attachments/assets/31f3983e-bd2f-4e48-aede-8a1fcacb6491)
