@@ -396,6 +396,13 @@ Beginning in Spring of 2021, we start using SSH services on Windows Systems in l
 
 If installing it becomes funky (i.e. looks like it can install, but actually doesn’t), then there are 2 usual options: a) it's possible the Windows Update service needs to be Automatically enabled and host restarted, or b) navigate through OpenSSH’s Github to select + install the correct .msi installer file, which bypasses Windows Update Services enablement.
 
+### Start Windows Update Service
+* Open the **Services** application as an administrator
+* Go to **Windows Update**
+*Change from disabled to **Automatic**
+
+![image](https://github.com/user-attachments/assets/ae054969-cf19-4bc6-a454-543563d27781)
+
 ### Make sure OpenSSH is running on mgmt01
 
 ![image](https://github.com/user-attachments/assets/a091d906-9596-461f-86b6-7d7d912d1585)
@@ -411,6 +418,16 @@ Start-Service sshd
 
 Set-Service -Name sshd -StartupType 'Automatic'
 ````
+
+### Set PowerShell to be Default Shell for SSH
+
+````
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+````
+![image](https://github.com/user-attachments/assets/e9461f9d-6c36-462e-af3f-224232720aaf)
+
 
 ## Troubleshooting OpenSSH
 
@@ -430,7 +447,7 @@ Unfortunately when trying to do "add-windowscapability" I was unable to do so as
 
 ![image](https://github.com/user-attachments/assets/2f98333f-eabc-494a-8fb6-bf19869471f0)
 
-* **THE FOLLOWING SOLUTION IS FROM [SAVANNAH CIAK](https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Deep-Dive-into-Ansible-%26-SSH%3A-Part-2-on-Windows#troubleshooting-openssh-installation), THE GOAT TOO!**
+* **THE FOLLOWING SOLUTION IS FROM [SAVANNAH CIAK](https://github.com/savannahc502/SavC-TechJournal-SYS265/wiki/Deep-Dive-into-Ansible-%26-SSH%3A-Part-2-on-Windows#troubleshooting-openssh-installation), UNFORTUNATELY DIDN'T WORK. THE NEXT SOLUTION BELOW THIS IS FROM HANNALORE SANOKKLIS**
 
 ![image](https://github.com/user-attachments/assets/56161ddf-d0f9-4649-8fb1-2710f83ee6d4)
 
@@ -488,3 +505,61 @@ Why wouldn't there be more issues ☹️
 * My login credentials for kerry.allen-adm@kerry.local@mgmt01-kerry aren't working, either they don't exist or if I ever made them I am putting the wrong password in.
 
 ![image](https://github.com/user-attachments/assets/31f3983e-bd2f-4e48-aede-8a1fcacb6491)
+
+**To fix this, I followed commands from [Hannahlore Sanokklis's](https://github.com/Hsanokklis/2023-2024-Tech-journal/wiki/Automation-with-Ansible-Lab#windows-automation) Github about this as she was having the same issue:**
+
+* `net stop sshd`
+* `net start sshd`
+* `New-LocalUser -Name 'whatever you want' -NoPassword`
+
+![image](https://github.com/user-attachments/assets/f9d04079-5f48-4ec9-8864-d9603093574d)
+
+**view/change sshd file**
+* `notepad %programdata%\ssh\sshd_config`
+* Use "run" and search for "%programdata%", then open ssh -> sshd_config with notepad if the command above doesn't work
+
+**Uninstall client/server**
+
+* in Settings --> Manage Optional Features, then uninstall the client and server
+
+![image](https://github.com/user-attachments/assets/5430d351-b134-47c0-af0b-cc4e5bb66516)
+
+**Reinstall with different method**
+
+* Download `OpenSSH-Win64` zip (https://github.com/PowerShell/Win32-OpenSSH/releases)
+````
+Unblock-File C:\User\kerry.allen-adm\Downloads\OpenSSH-Win64.zip
+
+Expand-Archive C:\User\kerry.allen-adm\Downloads\OpenSSH-Win64.zip -DestinationPath .
+
+Copy-Item -Recurse .\OpenSSH-Win64\ 'C:\'
+
+&icacls C:\OpenSSH-Win64\libcrypto.dll /grant Everyone:RX
+
+C:\OpenSSH-Win64\install-sshd.ps1
+````
+
+![image](https://github.com/user-attachments/assets/69a2815b-8a3e-4ff4-ad72-ecde555c2f2d)
+
+````
+&sc.exe config sshd start=auto
+
+&sc.exe config ssh-agent start=auto
+
+&sc.exe start sshd
+````
+
+![image](https://github.com/user-attachments/assets/bf40ce82-4439-42e4-b262-5fedf67513e0)
+
+**Make sure Windows Defender's Firewall is open for Port 22**
+
+* `New-NetFirewallRule -Name sshd -DisplayName 'OpenSSH SSH Server' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -Program "C:\OpenSSH\sshd.exe"`
+
+![image](https://github.com/user-attachments/assets/a7d28dee-d829-4551-a728-f0fd8d943960)
+
+**To make sure PowerShell is the default to ssh, I used this command below**
+
+![image](https://github.com/user-attachments/assets/75dfcbb5-1c1c-4738-8eb3-6bd6b0c924ee)
+
+**Make sure to reboot windows**
+* `shutdown /t 0 /r`
