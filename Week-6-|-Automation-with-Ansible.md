@@ -390,6 +390,10 @@ ansible-playbook -i inventory.txt roles/apache.yml
 
 ![image](https://github.com/user-attachments/assets/48ddd2a8-3c83-45a6-b8e5-cfad61b6b89c)
 
+**This shows the version of Apache im running**
+
+![image](https://github.com/user-attachments/assets/8f993d7d-1f7e-44de-a438-ca68db680d46)
+
 ## Preparing MGMT01 for Ansible
 
 Beginning in Spring of 2021, we start using SSH services on Windows Systems in lieu of WinRM, so these instructions may be different from ones you have seen before.  OpenSSH may have been pre-installed on MGMT01 and on WKS01, but is not typically default. 
@@ -563,3 +567,25 @@ C:\OpenSSH-Win64\install-sshd.ps1
 
 **Make sure to reboot windows**
 * `shutdown /t 0 /r`
+
+### I FINALLY GOT OH MY GOD!
+
+![image](https://github.com/user-attachments/assets/126e07f4-c939-4165-becd-f92ec23639c7)
+
+I DONT KNOW HOW IT WORKED BUT IT DID! I TRIED THIS YESTERDAY BUT IT DIDN'T WORK NOW IT DID!!!!!!!!
+
+## Deliverable 9.  Provide a screenshot that shows a successful ssh login to a powershell prompt from controller to mgmt01 similar to the one below.
+
+![image](https://github.com/user-attachments/assets/6799cc7e-8c48-4e24-8b4a-9fe5a46a4676)
+
+## Update Inventory File with new group
+
+Update your inventory file to add a new group called windows with mgmt01-yourname as the host in that group.  Also include the variables associated with that group [windows:vars].
+
+![image](https://github.com/user-attachments/assets/2ad14dcb-ca58-47c6-b80d-bd7414c7f8f7)
+
+## Deliverable 10.  Provide a screenshot similar to the one below that shows a successful win_ping from controller to mgmt01.
+
+![image](https://github.com/user-attachments/assets/a11cc0d8-afed-46c7-af1d-bc79d44208ad)
+
+Add wks1 to your inventory under the windows category and rerun the win_ping.  You will likely get the following common error:
