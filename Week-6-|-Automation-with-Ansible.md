@@ -589,3 +589,47 @@ Update your inventory file to add a new group called windows with mgmt01-yournam
 ![image](https://github.com/user-attachments/assets/a11cc0d8-afed-46c7-af1d-bc79d44208ad)
 
 Add wks1 to your inventory under the windows category and rerun the win_ping.  You will likely get the following common error:
+
+![image](https://github.com/user-attachments/assets/584c0b84-1b55-497a-a415-ff04b9d8a197)
+
+### Adding SSH Service on Windows inside of WKS01
+
+````
+Unblock-File C:\Users\kerry.allen-adm\Downloads\OpenSSH-Win64.zip
+
+Expand-Archive C:\Users\kerry.allen-adm\Downloads\OpenSSH-Win64.zip -DestinationPath .
+
+Copy-Item -Recurse .\OpenSSH-Win64\ 'C:\'
+
+&icacls C:\OpenSSH-Win64\libcrypto.dll /grant Everyone:RX C:\OpenSSH-Win64\install-sshd.ps1
+````
+
+**To fix script execution issues, do this (Not recommended if you don't know the risks):**
+
+![image](https://github.com/user-attachments/assets/b21b8abb-e2d3-4f45-88bf-57e4c04e96dc)
+
+![image](https://github.com/user-attachments/assets/9865c126-a066-4f3b-9151-5bd6d0f66c46)
+
+![image](https://github.com/user-attachments/assets/2a42fcea-a085-421e-a3ff-32f9b153a348)
+
+**Make sure Windows Defender Firewall is open for Port 22!**
+
+````
+New-NetFirewallRule -Name sshd -DisplayName 'OpenSSH SSH Server' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -Program "C:\OpenSSH\sshd.exe"
+````
+
+![image](https://github.com/user-attachments/assets/0836079e-42db-47d5-a4d3-432d49fb3855)
+
+**Set PowerShell to be defautl for SSH**
+
+````
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+````
+
+![image](https://github.com/user-attachments/assets/c3e960ad-ed5e-4512-8065-c2974cc9818c)
+
+
+
+
