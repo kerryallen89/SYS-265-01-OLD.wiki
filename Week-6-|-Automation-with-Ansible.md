@@ -630,6 +630,11 @@ New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Wind
 
 ![image](https://github.com/user-attachments/assets/c3e960ad-ed5e-4512-8065-c2974cc9818c)
 
+![image](https://github.com/user-attachments/assets/9013a967-45c5-4695-a110-32bb24f30860)
+
+### Unfortunately, this is as far as I can go. I tried everything that I could do and nothing works. 
+
+![image](https://github.com/user-attachments/assets/dfc4c36e-4e8d-40f0-95de-51399d9431de)
 
 
 
