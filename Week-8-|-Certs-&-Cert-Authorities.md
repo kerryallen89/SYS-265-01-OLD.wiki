@@ -150,7 +150,16 @@ While we might love our Server Management Console, there’s another alternative
 * Add > Servers > ad01-kerry
 * Add > Windows PCs > wks01-kerry
 
-![{1AFB2B52-F4EA-43D1-BBFE-9EA0FA3A258D}](https://github.com/user-attachments/assets/65558205-fde8-4622-ab71-725c1da23183)
+![image](https://github.com/user-attachments/assets/c5b5774a-3e5f-4522-930a-6e82436ec531)
+
+### Extensions
+* Settings > Extensions > Active Directory > right click > Install
+* Settings > Extensions > DNS > right click > Install
+* Settings > Extensions > Installed Extensions > All Azure Extensions > right click > Uninstall
+* Settings > Extensions Installed Extensions > All Cluster Extensions > right click > Uninstall
+
+
+![image](https://github.com/user-attachments/assets/74345535-299b-4d7d-80de-43e5584c0e47)
 
 
 
