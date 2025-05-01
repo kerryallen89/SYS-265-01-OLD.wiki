@@ -161,5 +161,12 @@ While we might love our Server Management Console, there’s another alternative
 
 ![image](https://github.com/user-attachments/assets/74345535-299b-4d7d-80de-43e5584c0e47)
 
+### Troubleshooting
+
+Noting too bad happened other, I had an issue with WAC taking forever to install with WinRM configuring to HTTPS. But with a quick reinstall it was fine after.
+
+### Reflection:
+
+Could've been a lot worse especially with my luck with Server Manager. Should've had this made up a while ago but took forever to finish this, so I apologize for how late this is.
 
 
