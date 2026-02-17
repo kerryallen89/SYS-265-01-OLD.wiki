@@ -230,7 +230,7 @@ IP Address is `10.0.5.2`
 
 ![image](https://github.com/user-attachments/assets/04226d93-9715-4cb3-9cd7-6ef4f2710499)
 
-**Create an PTR record for ad01-kerry and mgmt01-kerry**
+**Create a PTR record for ad01-kerry and mgmt01-kerry**
 
 For Ad01-kerry:
 
