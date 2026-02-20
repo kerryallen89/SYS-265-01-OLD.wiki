@@ -98,7 +98,6 @@ This is how you restart the SNMP service:
 
 ![image](https://github.com/user-attachments/assets/4296b755-0290-4b8e-9bf6-fe5fd447cd4e)
 
-> 
 ### Install SNMPD (a SNMP Server) on Web01-kerry:
 
 By now you should be remotely managing your Linux systems from MGMT01 via PuTTY or Powershell/SSH and a named sudo account.
