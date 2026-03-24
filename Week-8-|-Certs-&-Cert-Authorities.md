@@ -133,7 +133,7 @@ First, display the results of the active group policies on wks to confirm the ne
    * Enter "mmc"
    * File > Add/Remove Snap-ins
    * Choose Certificate Store > Current user
-   * Expand the Certificates tree to view rune-ad01-rune-ca
+   * Expand the Certificates tree to view kerry-ad01-kerry-ca
 
 ### **Here is the custom cert template which includes Smart Card Logon that is issued to Domain User via GPO + Screenshot for Deliverable 4**
 
